@@ -1,0 +1,475 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Helvetica, Arial, sans-serif;
+}
+
+body {
+  width: 100%;
+  background: #f0f2f5;
+  height: 100vh;
+}
+
+.container {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  margin-top: -100px;
+}
+
+.login-content {
+  display: flex;
+  justify-content: space-between;
+  width: 1200px;
+  gap: 60px;
+}
+
+.left {
+  width: 60%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+}
+.left img {
+  width: 400px;
+}
+.left h2 {
+  font-size: 28px;
+  font-weight: 500;
+  color: #000;
+  margin-top: -10px;
+  margin-left: 40px;
+  max-width: 500px;
+}
+
+.right {
+  width: 40%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  /* padding: 40px; */
+}
+.login-box {
+  background: #fff;
+  padding: 20px;
+
+  box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.2);
+  border-radius: 8px;
+  text-align: center;
+}
+.login-box input {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  border: 1px solid #dddfe2;
+  border-radius: 6px;
+  font-size: 16px;
+}
+
+.login-box input:focus {
+  outline: 1px solid #1877f2;
+}
+
+.login-btn {
+  width: 100%;
+  background: #1877f2;
+  color: #fff;
+  font-size: 18px;
+  font-weight: bold;
+  padding: 15px;
+  border: none;
+  border-radius: 6px;
+  margin-top: 10px;
+  cursor: pointer;
+}
+
+.login-btn:hover {
+  background: #2c7be3;
+}
+
+.forgot-password {
+  display: block;
+  margin: 15px;
+  color: #1877f2;
+  text-decoration: none;
+}
+
+.forgot-password:hover {
+  text-decoration: underline;
+}
+
+.login-box hr {
+  margin: 30px 0;
+  border: none;
+  border-top: 1px solid #dddfe2;
+}
+
+.create-account {
+  display: block;
+  background: #42b72a;
+  color: #fff;
+  font-size: 16px;
+  font-weight: bold;
+  margin: 15px 0;
+  padding: 15px;
+  text-align: center;
+  text-decoration: none;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.create-account:hover {
+  background: #21ad05;
+}
+
+.create-page {
+  margin-top: 20px;
+  font-size: 14px;
+  color: #606770;
+  text-align: center;
+}
+
+.create-page a {
+  font-weight: bold;
+  color: #1c1e21;
+  text-decoration: none;
+}
+.create-page a:hover {
+  text-decoration: underline;
+}
+
+.footer {
+  background: #fff;
+  width: 100%;
+  padding: 15px 0;
+  font-size: 12px;
+  color: #737373;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+}
+
+.footer-content {
+  width: 870px;
+  margin: 0 auto;
+}
+
+.language,
+.info {
+  display: flex;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.language a,
+.info a {
+  color: #737373;
+  text-decoration: none;
+  text-align: justify;
+}
+
+.info a:hover {
+  text-decoration: underline;
+}
+
+.language button {
+  border: none;
+  background: #f5f5f5;
+  padding: 2px 5px;
+  cursor: pointer;
+}
+
+.footer-content hr {
+  border: none;
+  border-top: 1px solid #ddd;
+  margin: 12px 0;
+  width: 800px;
+}
+
+.copyright {
+  margin-top: 10px;
+  font-size: 12px;
+  color: #737373;
+}
+
+/* =================== Sign Up Page Styling ============================ */
+.signup-content {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  margin-top: -30px;
+  background: #f0f2f5;
+}
+
+.logo img {
+  width: 250px;
+}
+
+.signup-box {
+  width: 500px;
+  background: #fff;
+  box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.2);
+  border-radius: 8px;
+  text-align: center;
+  padding: 20px;
+}
+
+.signup-box h2 {
+  font-weight: bold;
+  color: #1c1e21;
+  margin-bottom: 8px;
+}
+
+.signup-box p {
+  font-size: 14px;
+  color: #606770;
+  margin-bottom: 15px;
+}
+.signup-box hr {
+  margin: 10px -20px;
+  border: none;
+  border-top: 1px solid #ddd;
+}
+
+.input-field {
+  margin-top: 20px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+}
+.input-field input {
+  width: 100%;
+  height: 40px;
+  padding: 10px;
+  border: 1px solid #dddfe2;
+  border-radius: 6px;
+  font-size: 16px;
+}
+
+.date-of-birth {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  margin-top: 15px;
+  justify-content: flex-start;
+  align-items: flex-start;
+}
+.date-of-birth div {
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+  height: 40px;
+}
+
+.date-of-birth div select {
+  width: 150px;
+  height: 100%;
+  padding: 10px;
+  border: 1px solid #dddfe2;
+  border-radius: 6px;
+  background: transparent;
+}
+
+.gender {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  margin-top: 15px;
+  justify-content: flex-start;
+  align-items: flex-start;
+}
+
+.gender div {
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+  height: 40px;
+}
+.gender label {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+  height: 100%;
+  padding: 10px;
+  border: 1px solid #dddfe2;
+  border-radius: 6px;
+  font-size: 16px;
+}
+
+.email-password {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+.email-password input {
+  width: 100%;
+  height: 40px;
+  margin: 10px;
+  padding: 10px;
+  border: 1px solid #dddfe2;
+  border-radius: 6px;
+  font-size: 16px;
+}
+
+.terms {
+  width: 100%;
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+}
+.terms p {
+  text-align: left;
+  font-size: 13px;
+}
+.signup-btn {
+  width: 200px;
+  margin: 12px;
+  padding: 12px;
+  background: #42b72a;
+  color: #fff;
+  font-size: 16px;
+  font-weight: bold;
+  text-align: center;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.signup-btn:hover {
+  background: #21ad05;
+}
+.login-link {
+  margin: 12px;
+}
+.login-link a {
+  text-decoration: none;
+  color: #1877f2;
+}
+
+/* ======================== Cretate Page Styling ============================= */
+.main-container {
+  width: 100%;
+  height: 100%;
+}
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #2851a3;
+  width: 100%;
+  height: 80px;
+  padding: 20px 400px;
+}
+.fac-logo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+}
+.fac-logo h1 a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 40px;
+}
+.fac-logo button {
+  padding: 12px;
+  border: none;
+  outline: none;
+  font-weight: 600;
+  color: #fff;
+  background: #42b72a;
+  cursor: pointer;
+}
+.fac-logo button:hover {
+  background: #21ad05;
+}
+.join-btn {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #fff;
+  font-size: 14px;
+  gap: 5px;
+}
+.join-btn i {
+  font-size: 20px;
+}
+.page-content {
+  max-width: 1000px;
+  width: 100%;
+  height: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  margin: auto;
+}
+.title {
+  margin-top: 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 10px;
+}
+.title p {
+  font-size: 14px;
+}
+.brand-box {
+  margin-top: 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+.brands {
+  padding: 50px;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  border: 1px solid #dddfe2;
+  border-radius: 6px;
+}
+.brands h3 {
+  margin: 20px;
+}
+.brands p {
+  font-size: 14px;
+  text-align: center;
+  color: #737373;
+}
+.brands button {
+  margin-top: 80px;
+  padding: 8px;
+  border: 1px solid #dddfe2;
+  color: #737373;
+  font-size: 12px;
+  font-weight: 600;
+}

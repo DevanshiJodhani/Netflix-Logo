@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Todos + Delete Button Animation</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <div class="todo-container" id="todoContainer">
+        <div class="hint">Your Today's Todos</div>
+        <div class="todo"><div class="label">Buy groceries</div></div>
+        <div class="todo"><div class="label">Complete homework</div></div>
+        <div class="todo"><div class="label">Clean the house</div></div>
+      </div>
+
+      <button
+        class="delete-btn"
+        id="deleteBtn"
+        aria-pressed="false"
+        title="Delete selected todos">
+        <div class="progress-bar" id="progress"></div>
+        <div class="trash">
+          <div class="bin-lid" id="lid"></div>
+          <div class="bin-body"></div>
+          <div class="paper" id="paper"></div>
+        </div>
+        <span id="btnText">Delete</span>
+      </button>
+    </div>
+
+    <div class="popup" id="popup">
+      <div class="tick">✔</div>
+      <div class="msg">Todo deleted</div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

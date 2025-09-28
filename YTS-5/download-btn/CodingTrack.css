@@ -1,0 +1,107 @@
+body{
+  margin: 0;
+  height: 100vh;
+  background-color: #121212;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: sans-serif;
+}
+
+.download-btn{
+  position: relative;
+  padding: 20px 60px;
+  font-size: 20px;
+  font-weight: 700;
+  color: #fff;
+  background-color: #1565c0;
+  border: none;
+  outline: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.8);
+  transition: all 0.3s ease;
+}
+
+.download-btn:active{
+  transform: scale(0.7);
+}
+
+.download-btn .icon{
+  font-size: 35px;
+  z-index: 3;
+  position: relative;
+  transition: transform 0.5s ease;
+}
+
+.download-btn:hover .icon{
+  transform: translateY(10px);
+}
+
+.download-btn .progress{
+  position: absolute;
+  background-color: #fff;
+  z-index: 2;
+}
+
+.download-btn .progress.top{
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 4px;
+}
+
+.download-btn .progress.right{
+  top: 0;
+  right: 0;
+  width: 4px;
+  height: 0;
+}
+
+.download-btn .progress.bottom{
+  bottom: 0;
+  right: 0;
+  width: 0;
+  height: 4px;
+}
+
+.download-btn .progress.left{
+  bottom: 0;
+  left: 0;
+  width: 4px;
+  height: 0;
+}
+
+.download-btn.loading .progress.top{
+  animation: topAnim 1s forwards;
+}
+
+.download-btn.loading .progress.right{
+  animation: rightAnim 1s forwards 1s;
+}
+
+.download-btn.loading .progress.bottom{
+  animation: bottomAnimRev 1s forwards 2s;
+}
+
+.download-btn.loading .progress.left{
+  animation:  leftAnimRev 1s forwards 3s;
+}
+
+.download-btn.flying .icon{
+  animation:  flyUp 0.5s forwards;
+}
+
+.download-btn.flying-in .icon{
+  animation: flyIn 0.5s forwards;
+}
+
+.download-btn.paused .icon{
+  transform: scale(1);
+  opacity: 1;
+  animation: none;
+}

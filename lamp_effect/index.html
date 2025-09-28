@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Table Lamp with Brightness Control</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f0f23, #1a1a2e, #0f172a);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(120, 219, 255, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .lamp-container {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .lamp {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .lampshade {
+            width: 320px;
+            height: 180px;
+            background: linear-gradient(145deg, #f8f9fa 0%, #e9ecef 50%, #dee2e6 100%);
+            border-radius: 50% 50% 20% 20%;
+            position: relative;
+            box-shadow: 
+                0 25px 50px rgba(0,0,0,0.4),
+                inset 0 5px 20px rgba(255,255,255,0.8),
+                inset 0 -10px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+
+        .lampshade::before {
+            content: '';
+            position: absolute;
+            top: 10px;
+            left: 20px;
+            right: 20px;
+            height: 40px;
+            background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.6) 30%, rgba(255,255,255,0.8) 50%, rgba(255,255,255,0.6) 70%, transparent 100%);
+            border-radius: 50%;
+            filter: blur(5px);
+        }
+
+        .lampshade::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 85%;
+            height: 30px;
+            background: linear-gradient(90deg, transparent 0%, rgba(255,248,220,0.4) 50%, transparent 100%);
+            border-radius: 50%;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            filter: blur(8px);
+        }
+
+        .light-glow {
+            position: absolute;
+            top: -80px;
+            left: -120px;
+            width: 560px;
+            height: 480px;
+            background: radial-gradient(ellipse, rgba(255,248,220,0.3) 0%, rgba(255,248,180,0.2) 30%, rgba(255,248,220,0.1) 50%, transparent 70%);
+            border-radius: 50%;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .inner-light {
+            position: absolute;
+            top: 30px;
+            left: 30px;
+            right: 30px;
+            bottom: 30px;
+            background: radial-gradient(ellipse at center, rgba(255,248,220,0.9) 0%, rgba(255,248,180,0.6) 40%, rgba(255,248,220,0.3) 60%, transparent 80%);
+            border-radius: 40% 40% 10% 10%;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            filter: blur(2px);
+        }
+
+        .lamp-stand {
+            width: 28px;
+            height: 200px;
+            background: linear-gradient(135deg, #6c757d 0%, #495057 30%, #343a40 70%, #212529 100%);
+            border-radius: 14px;
+            margin-top: 0;
+            box-shadow: 
+                0 15px 40px rgba(0,0,0,0.5),
+                inset 3px 0 8px rgba(255,255,255,0.2),
+                inset -3px 0 8px rgba(0,0,0,0.4);
+            position: relative;
+        }
+
+        .lamp-stand::before {
+            content: '';
+            position: absolute;
+            top: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 10px;
+            height: 170px;
+            background: linear-gradient(180deg, rgba(255,255,255,0.4) 0%, rgba(255,255,255,0.1) 50%, transparent 100%);
+            border-radius: 5px;
+        }
+
+        .lamp-stand::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 8px;
+            background: linear-gradient(135deg, #adb5bd, #6c757d);
+            border-radius: 14px 14px 4px 4px;
+            box-shadow: inset 0 2px 4px rgba(255,255,255,0.3);
+        }
+
+        .lamp-base {
+            width: 180px;
+            height: 45px;
+            background: linear-gradient(145deg, #6c757d 0%, #495057 30%, #343a40 70%, #212529 100%);
+            border-radius: 50%;
+            box-shadow: 
+                0 20px 40px rgba(0,0,0,0.6),
+                inset 0 8px 20px rgba(255,255,255,0.2),
+                inset 0 -8px 20px rgba(0,0,0,0.4);
+            position: relative;
+        }
+
+        .lamp-base::before {
+            content: '';
+            position: absolute;
+            top: 12px;
+            left: 25px;
+            right: 25px;
+            height: 6px;
+            background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.4) 30%, rgba(255,255,255,0.6) 50%, rgba(255,255,255,0.4) 70%, transparent 100%);
+            border-radius: 3px;
+            filter: blur(1px);
+        }
+
+        .lamp-base::after {
+            content: '';
+            position: absolute;
+            bottom: 8px;
+            left: 30px;
+            right: 30px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent 0%, rgba(0,0,0,0.3) 50%, transparent 100%);
+            border-radius: 2px;
+        }
+
+        .controls {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+            border: 1px solid rgba(255,255,255,0.2);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            min-width: 300px;
+        }
+
+        .brightness-label {
+            color: white;
+            font-size: 18px;
+            font-weight: 600;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .brightness-icon {
+            font-size: 24px;
+        }
+
+        .slider-container {
+            width: 100%;
+            position: relative;
+        }
+
+        .brightness-slider {
+            width: 100%;
+            height: 8px;
+            border-radius: 4px;
+            background: linear-gradient(90deg, #333 0%, #666 50%, #fff 100%);
+            outline: none;
+            appearance: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .brightness-slider::-webkit-slider-thumb {
+            appearance: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #fff, #f0f0f0);
+            cursor: pointer;
+            border: 2px solid #ddd;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            transition: all 0.2s ease;
+        }
+
+        .brightness-slider::-webkit-slider-thumb:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.4);
+        }
+
+        .brightness-slider::-moz-range-thumb {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #fff, #f0f0f0);
+            cursor: pointer;
+            border: 2px solid #ddd;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+
+        .brightness-value {
+            color: white;
+            font-size: 16px;
+            font-weight: 500;
+            text-align: center;
+            margin-top: 10px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .power-button {
+            background: linear-gradient(45deg, #ff6b6b, #ee5a52);
+            border: none;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255,107,107,0.4);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .power-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255,107,107,0.6);
+        }
+
+        .power-button.on {
+            background: linear-gradient(45deg, #51cf66, #40c057);
+            box-shadow: 0 4px 15px rgba(81,207,102,0.4);
+        }
+
+        .power-button.on:hover {
+            box-shadow: 0 6px 20px rgba(81,207,102,0.6);
+        }
+
+        /* Brightness levels */
+        .lamp.brightness-0 .light-glow { opacity: 0; }
+        .lamp.brightness-0 .inner-light { opacity: 0; }
+        .lamp.brightness-0 .lampshade::after { opacity: 0; }
+
+        .lamp.brightness-1 .light-glow { opacity: 0.2; }
+        .lamp.brightness-1 .inner-light { opacity: 0.15; }
+        .lamp.brightness-1 .lampshade::after { opacity: 0.2; }
+
+        .lamp.brightness-2 .light-glow { opacity: 0.4; }
+        .lamp.brightness-2 .inner-light { opacity: 0.3; }
+        .lamp.brightness-2 .lampshade::after { opacity: 0.4; }
+
+        .lamp.brightness-3 .light-glow { opacity: 0.6; }
+        .lamp.brightness-3 .inner-light { opacity: 0.5; }
+        .lamp.brightness-3 .lampshade::after { opacity: 0.6; }
+
+        .lamp.brightness-4 .light-glow { opacity: 0.8; }
+        .lamp.brightness-4 .inner-light { opacity: 0.7; }
+        .lamp.brightness-4 .lampshade::after { opacity: 0.8; }
+
+        .lamp.brightness-5 .light-glow { opacity: 1; }
+        .lamp.brightness-5 .inner-light { opacity: 0.9; }
+        .lamp.brightness-5 .lampshade::after { opacity: 1; }
+
+        .lamp.off .light-glow { opacity: 0; }
+        .lamp.off .inner-light { opacity: 0; }
+        .lamp.off .lampshade::after { opacity: 0; }
+    </style>
+</head>
+<body>
+    <div class="lamp-container">
+        <div class="lamp" id="lamp">
+            <div class="light-glow"></div>
+            <div class="lampshade">
+                <div class="inner-light"></div>
+            </div>
+            <div class="lamp-stand"></div>
+            <div class="lamp-base"></div>
+        </div>
+        
+        <div class="controls">
+            <div class="brightness-label">
+                <span class="brightness-icon">💡</span>
+                Brightness Control
+            </div>
+            
+            <div class="slider-container">
+                <input type="range" min="0" max="100" value="0" class="brightness-slider" id="brightnessSlider">
+            </div>
+            
+            <div class="brightness-value" id="brightnessValue">0%</div>
+        </div>
+    </div>
+
+    <script>
+        const lamp = document.getElementById('lamp');
+        const slider = document.getElementById('brightnessSlider');
+        const brightnessValue = document.getElementById('brightnessValue');
+
+        function updateLampBrightness(brightness) {
+            // Remove all brightness classes
+            for (let i = 0; i <= 5; i++) {
+                lamp.classList.remove(`brightness-${i}`);
+            }
+            
+            if (brightness === 0) {
+                lamp.classList.add('off');
+                return;
+            }
+            
+            lamp.classList.remove('off');
+            
+            // Convert 0-100 to 0-5 scale
+            const brightnessLevel = Math.ceil((brightness / 100) * 5);
+            lamp.classList.add(`brightness-${brightnessLevel}`);
+            
+            // Update background brightness with cool colors
+            const bgBrightness = brightness / 100;
+            const color1 = `hsl(225, 50%, ${8 + bgBrightness * 12}%)`;
+            const color2 = `hsl(235, 60%, ${12 + bgBrightness * 18}%)`;
+            const color3 = `hsl(220, 45%, ${6 + bgBrightness * 10}%)`;
+            document.body.style.background = `linear-gradient(135deg, ${color1}, ${color2}, ${color3})`;
+        }
+
+        slider.addEventListener('input', function() {
+            const brightness = parseInt(this.value);
+            brightnessValue.textContent = brightness + '%';
+            updateLampBrightness(brightness);
+        });
+
+        // Initialize
+        updateLampBrightness(0);
+        brightnessValue.textContent = '0%';
+    </script>
+</body>
+</html>
